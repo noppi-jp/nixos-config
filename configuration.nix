@@ -44,7 +44,7 @@
       openssl
       p7zip
       ripgrep
-      sbcl
+      sbcl_2_6_8
       unzip
       vscode
       wget
