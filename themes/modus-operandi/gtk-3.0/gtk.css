@@ -99,3 +99,85 @@ menuitem:hover {
     background-color: #ffdddd;
     color: #a60000;
 }
+
+/* ログインダイアログの外枠をリセット */
+#login_window {
+    background-color: #ffffff;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ダイアログ内部のフレームをリセット */
+#content_frame,
+#buttonbox_frame,
+#content_frame > border,
+#buttonbox_frame > border {
+    background-color: #ffffff;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ログインボタン */
+#login_window button#login_button {
+    background-color: #0031a9;
+    background-image: none;
+    color: #ffffff;
+    border: 1px solid #0031a9;
+    border-radius: 3px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* ログインボタン：マウスオーバー */
+#login_window button#login_button:hover {
+    background-color: #193668;
+    border-color: #193668;
+}
+
+/* ログインボタン：押下時 */
+#login_window button#login_button:active {
+    background-color: #000070;
+    border-color: #000070;
+}
+
+/* ログインボタン：無効時 */
+#login_window button#login_button:disabled {
+    background-color: #e0e0e0;
+    color: #595959;
+    border-color: #9f9f9f;
+}
+
+/* ログインダイアログの外側 */
+#login_window {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ログインダイアログ全体の外枠 */
+#login_box {
+    background-color: #ffffff;
+    background-image: none;
+    border: 1px solid #9f9f9f;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1px;
+}
+
+/* 内部フレームの装飾を無効化 */
+#login_window #content_frame,
+#login_window #buttonbox_frame,
+#login_window #content_frame > border,
+#login_window #buttonbox_frame > border {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
