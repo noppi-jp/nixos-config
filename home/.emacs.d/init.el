@@ -158,6 +158,7 @@
 (leaf bm
   :defun (bm-buffer-save-all bm-repository-save)
   :ensure t
+  :require t
   :bind (("M-SPC" . bm-toggle)
          ("M-[" . bm-previous)
          ("M-]" . bm-next))
