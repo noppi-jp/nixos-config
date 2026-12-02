@@ -43,9 +43,7 @@
 
   # basic configuration of git, please change to your own
   programs = {
-    bash = {
-      enable = true;
-    };
+    bash.enable = true;
 
     git = {
       enable = true;

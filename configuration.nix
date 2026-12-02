@@ -181,12 +181,8 @@
 
       xserver = {
           enable = true;
-          windowManager.awesome = {
-              enable = true;
-              #package = pkgs.awesome.override {
-              #    gtk3Support = true;
-              #};
-          };
+          windowManager.awesome.enable = true;
+
           displayManager = {
               setupCommands = "/run/current-system/sw/bin/xrandr --output Virtual-1 --mode 1920x1080";
               lightdm = {
@@ -204,7 +200,6 @@
                           package = pkgs.runCommand
                               "modus-operandi-gtk-theme" {} ''
                               mkdir -p $out/share/themes/Modus-Operandi
-
                               cp -r ${./themes/modus-operandi}/gtk-3.0 \
                               $out/share/themes/Modus-Operandi/
                               '';
@@ -223,12 +218,12 @@
 
                       indicators = [
                           "~host"
-                           "~spacer"
-                           "~clock"
-                           "~spacer"
-                           "~session"
-                           "~a11y"
-                           "~power"
+                              "~spacer"
+                              "~clock"
+                              "~spacer"
+                              "~session"
+                              "~a11y"
+                              "~power"
                       ];
 
                       extraConfig = ''
