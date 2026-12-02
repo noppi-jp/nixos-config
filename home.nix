@@ -50,9 +50,6 @@
     git = {
       enable = true;
       signing.format = null;
-      settings = {
-        push.default = "nothing";
-      };
     };
 
     jujutsu = {

@@ -151,6 +151,8 @@
 
       config = {
         core.quotePath = false;
+        pull.ff = "only";
+        push.default = "nothing";
       };
     };
 
@@ -162,8 +164,6 @@
       withRuby = false;
       withPython3 = false;
     };
-
-    tmux = import ./home/.config/tmux/tmux.nix;
   };
 
   security.polkit.enable = true;
@@ -183,9 +183,9 @@
           enable = true;
           windowManager.awesome = {
               enable = true;
-              package = pkgs.awesome.override {
-                  gtk3Support = true;
-              };
+              #package = pkgs.awesome.override {
+              #    gtk3Support = true;
+              #};
           };
           displayManager = {
               setupCommands = "/run/current-system/sw/bin/xrandr --output Virtual-1 --mode 1920x1080";
