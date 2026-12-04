@@ -158,6 +158,7 @@
 (leaf bm
   :defun (bm-buffer-save-all bm-repository-save)
   :ensure t
+  :require t
   :bind (("M-SPC" . bm-toggle)
          ("M-[" . bm-previous)
          ("M-]" . bm-next))
@@ -319,6 +320,10 @@
   ;;                   "github:NixOS/nixpkgs/nixos-26.05#sbcl"
   ;;                   "--")))))
 
+(leaf electric-pair
+  :doc "Automatic parenthesis pairing"
+  :global-minor-mode t)
+
 (leaf puni
   :doc "Parentheses Universalistic"
   :ensure t
@@ -338,10 +343,6 @@
          ("M-s" . puni-splice)
          ("M-r" . puni-raise)
          ;; ("M-z" . puni-squeeze)
-         ("M-U" . puni-splice-killing-backward))
-  :config
-  (leaf electric-pair
-    :doc "Automatic parenthesis pairing"
-    :global-minor-mode t))
+         ("M-U" . puni-splice-killing-backward)))
 
 (provide 'init)

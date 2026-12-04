@@ -151,6 +151,8 @@
 
       config = {
         core.quotePath = false;
+        pull.ff = "only";
+        push.default = "nothing";
       };
     };
 
@@ -162,8 +164,6 @@
       withRuby = false;
       withPython3 = false;
     };
-
-    tmux = import ./home/.config/tmux/tmux.nix;
   };
 
   security.polkit.enable = true;
@@ -181,18 +181,56 @@
 
       xserver = {
           enable = true;
-          windowManager.awesome = {
-              enable = true;
-              package = pkgs.awesome.override {
-                  gtk3Support = true;
-              };
-          };
+          windowManager.awesome.enable = true;
+
           displayManager = {
               setupCommands = "/run/current-system/sw/bin/xrandr --output Virtual-1 --mode 1920x1080";
               lightdm = {
                   enable = true;
+                  background = "#dfe9ff";
                   extraSeatDefaults = "greeter-hide-users = true";
-                  greeters.gtk.clock-format = "%Y/%m/%d（%a）%H:%M";
+
+                  greeters.gtk = {
+                      enable = true;
+                      clock-format = "%Y/%m/%d（%a）%H:%M";
+
+                      theme = {
+                          name = "Modus-Operandi";
+
+                          package = pkgs.runCommand
+                              "modus-operandi-gtk-theme" {} ''
+                              mkdir -p $out/share/themes/Modus-Operandi
+                              cp -r ${./themes/modus-operandi}/gtk-3.0 \
+                              $out/share/themes/Modus-Operandi/
+                              '';
+                      };
+
+                      iconTheme = {
+                          name = "Adwaita";
+                          package = pkgs.adwaita-icon-theme;
+                      };
+
+                      cursorTheme = {
+                          name = "Adwaita";
+                          package = pkgs.adwaita-icon-theme;
+                          size = 24;
+                      };
+
+                      indicators = [
+                          "~host"
+                              "~spacer"
+                              "~clock"
+                              "~spacer"
+                              "~session"
+                              "~a11y"
+                              "~power"
+                      ];
+
+                      extraConfig = ''
+                          font-name = Sans 11
+                          user-background = false
+                          '';
+                  };
               };
           };
 

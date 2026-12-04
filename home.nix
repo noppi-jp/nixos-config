@@ -43,16 +43,11 @@
 
   # basic configuration of git, please change to your own
   programs = {
-    bash = {
-      enable = true;
-    };
+    bash.enable = true;
 
     git = {
       enable = true;
       signing.format = null;
-      settings = {
-        push.default = "nothing";
-      };
     };
 
     jujutsu = {
