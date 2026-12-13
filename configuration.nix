@@ -4,6 +4,16 @@
 
 { config, pkgs, ... }:
 
+let
+  sbcl_2_6_10 = pkgs.sbcl.overrideAttrs (old: {
+    version = "2.6.10";
+
+    src = pkgs.fetchurl {
+      url = "mirror://sourceforge/project/sbcl/sbcl/2.6.10/sbcl-2.6.10-source.tar.bz2";
+      hash = "sha256-wj6sHQqprgrdfrdB88kbgW9c4hYUfze5naFXjlJhsXw=";
+    };
+  });
+in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -44,7 +54,7 @@
       openssl
       p7zip
       ripgrep
-      sbcl_2_6_8
+      sbcl_2_6_10
       unzip
       vscode
       wget
